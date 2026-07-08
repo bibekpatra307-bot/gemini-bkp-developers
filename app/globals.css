@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #020617;     /* Slate 950 */
+  --color-secondary: #2563eb;   /* Blue 600 */
+  --color-accent: #3b82f6;      /* Blue 500 */
+  --color-light: #f8fafc;       /* Slate 50 */
+  
+  --animate-typing: typing 2s steps(20, end), blink .75s step-end infinite;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+  .glass-dark {
+    @apply bg-slate-950/50 backdrop-blur-md border-b border-white/5 shadow-lg;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-slate-500;
+  }
+  .heading-1 {
+    @apply font-heading font-extrabold tracking-tight text-4xl md:text-5xl lg:text-6xl;
+  }
+  .heading-2 {
+    @apply font-heading font-bold text-3xl md:text-4xl lg:text-5xl tracking-tight;
+  }
+  .heading-3 {
+    @apply font-heading font-bold text-2xl md:text-3xl tracking-tight;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full text-sm font-semibold transition-all shadow-lg shadow-blue-500/25 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-slate-900 border border-white/10 text-white rounded-full text-sm font-semibold transition-all hover:bg-slate-800 active:scale-95;
+  }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: currentColor; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
